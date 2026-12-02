@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.5a1](https://github.com/OpenVoiceOS/ovos-ocp-m3u-plugin/tree/0.0.5a1) (2026-12-02)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-m3u-plugin/compare/0.0.4a5...0.0.5a1)
+
+**Merged pull requests:**
+
+- fix\(deps\): allow ovos-plugin-manager 3 [\#22](https://github.com/OpenVoiceOS/ovos-ocp-m3u-plugin/pull/22) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.4a5](https://github.com/OpenVoiceOS/ovos-ocp-m3u-plugin/tree/0.0.4a5) (2026-07-31)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-m3u-plugin/compare/0.0.4a4...0.0.4a5)
