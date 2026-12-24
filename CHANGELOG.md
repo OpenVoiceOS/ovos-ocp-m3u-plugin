@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.5a2](https://github.com/OpenVoiceOS/ovos-ocp-m3u-plugin/tree/0.0.5a2) (2026-12-24)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-m3u-plugin/compare/0.0.5a1...0.0.5a2)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#24](https://github.com/OpenVoiceOS/ovos-ocp-m3u-plugin/pull/24) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.5a1](https://github.com/OpenVoiceOS/ovos-ocp-m3u-plugin/tree/0.0.5a1) (2026-12-02)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-ocp-m3u-plugin/compare/0.0.4a5...0.0.5a1)
