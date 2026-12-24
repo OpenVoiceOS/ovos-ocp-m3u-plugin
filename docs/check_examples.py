@@ -104,8 +104,29 @@ block = re.search(r"```text\n(.*?)```", readme, re.S)
 check("example playlist", block and block[1], body)
 result = re.search(r"then returns `(.*?)`", readme)
 check("example result", result and result[1], repr(ast.literal_eval(asserted.args[1])))
-address = re.search(r'extract_stream\("(.*?)"\)', readme)
-check("example address", address and address[1], ast.literal_eval(asserted.args[0].args[0]))
+
+# Python examples against the entry point and the test
+address = ast.literal_eval(asserted.args[0].args[0])
+key = next(iter(ast.literal_eval(asserted.args[1])))
+module, name = project["entry-points"]["opm.ocp.extractor"][project["name"]].split(":")
+example = re.search(r"```python\n(.*?)```", readme, re.S)
+check("README code", example and example[1],
+      f"from {module} import {name}\n\n"
+      f"extractor = {name}()\n"
+      f'print(extractor.extract_stream("{address}"))\n')
+# load_stream_extractors is in ovos_plugin_manager/ocp.py, outside this repository
+quickstart = re.search(r"```python\n(.*?)```", read("docs/index.md"), re.S)
+check("index.md code", quickstart and quickstart[1],
+      "from ovos_plugin_manager.ocp import load_stream_extractors\n\n"
+      "handler = load_stream_extractors()\n"
+      f'meta = handler.extract_stream("{address}")\n'
+      f'print(meta["{key}"])\n')
+
+# member table against the signatures
+members = [r[0] for r in table("docs/python.md", "Member")]
+signatures = [f"{n}({ast.unparse(code[n].args).removeprefix('self, ')})"
+              for n in ("validate_uri", "extract_stream")]
+check("member table", members, ["supported_seis", *signatures])
 
 for failure in failures:
     print(f"FAIL {failure}")

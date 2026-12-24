@@ -40,10 +40,16 @@ Documentation check:
 python3 docs/check_examples.py
 ```
 
-## Rules that a workflow or a test enforces
+## What the workflows and the tests check
 
-- `opm-check.yml`: `ovos-plugin-manager` must find the entry point `ovos-ocp-m3u-plugin`.
-- `repo-health.yml`: `version.py` keeps its version block.
-- `release_workflow.yml`: a merged pull request into `dev` publishes an alpha release. Do not edit `version.py`.
+- `opm-check.yml` fails when the package does not build or install.
+  It reports the import results and what `ovos-plugin-manager` finds.
+  A wrong entry point name does not fail it, so check the name in `pyproject.toml`.
+- `repo-health.yml` reports a version block that is missing from `version.py`.
+  The report does not fail the check.
+- `release_workflow.yml`: a merged pull request into `dev` publishes an alpha release.
+  A pull request that changes only documentation publishes none, for example `README.md` or `docs/*.md`.
+  A pull request that `allcontributors` or `pre-commit-ci` opens publishes none.
+  The workflow writes `version.py`, so do not edit it.
 - `test/test_extractor.py`: `m3u` and `pls` are in `supported_seis`.
   A playlist with no `http` line gives the input address back.

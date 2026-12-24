@@ -46,7 +46,7 @@ When no line starts with `http`, the plugin returns the address that you gave it
 ## When the download fails
 
 The plugin does not catch a request error. The caller receives the exception.
-The `StreamHandler` of `ovos-plugin-manager` catches it and writes it to the log.
+The `StreamHandler` of `ovos-plugin-manager` catches it and logs the type of the error.
 When no other extractor gives a result, the handler returns the address unchanged.
 
 ## Limits

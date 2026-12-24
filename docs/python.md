@@ -37,8 +37,11 @@ The value of the second entry point is `{"m3u": {}}`.
 The `StreamHandler` of `ovos-plugin-manager` creates each installed extractor with no arguments.
 For each address, it does these steps:
 
-1. When the address starts with a registered prefix, it calls the extractors of that prefix.
-2. It then asks each extractor whether it takes the address, and calls the first one that does.
+1. When the address starts with a registered prefix, it calls the extractors of that prefix in turn, until one raises no error.
+   The `uri` of the result replaces the address.
+   The handler repeats this step while the address starts with a registered prefix.
+   A result with no `uri` ends the step.
+2. It then asks each extractor whether it takes the resulting address, and calls the first one that does.
    When that call raises an error, it asks the next one.
 3. When step 2 gives no result, it keeps the result of step 1, or returns the address.
 

@@ -1,7 +1,7 @@
 # OCP m3u plugin documentation
 <!-- agent-hint
 covers: the page list and the flow of one extraction
-source: ovos_ocp_m3u_plugin/__init__.py
+source: ovos_ocp_m3u_plugin/__init__.py, test/test_extractor.py
 generated: no
 verify: python3 docs/check_examples.py
 see: README.md
@@ -23,8 +23,10 @@ flowchart TD
 ## Quickstart
 
 [Install the package](../README.md#install).
-A player calls all the installed extractors through one `StreamHandler` of `ovos-plugin-manager`.
-This code does the same:
+A player reaches the installed extractors through one `StreamHandler` of `ovos-plugin-manager`.
+For a plain address, the handler uses the first extractor that takes it.
+[Use from Python](python.md#how-a-player-reaches-the-plugin) gives the full order.
+This code calls the same handler:
 
 ```python
 from ovos_plugin_manager.ocp import load_stream_extractors
